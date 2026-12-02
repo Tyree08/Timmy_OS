@@ -1,0 +1,213 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09051b">
+<title>SYNTH OS</title>
+<style>
+:root{--cyan:#29dcff;--blue:#168bff;--purple:#a34dff;--pink:#ff42d5;--panel:rgba(7,10,35,.78);--line:rgba(62,203,255,.65);--text:#f2f6ff;--muted:#9ca9ce}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050716;color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}
+#desktop{position:relative;width:100%;height:100%;isolation:isolate;background:radial-gradient(ellipse at 60% 25%,#3a1c78 0%,transparent 38%),linear-gradient(110deg,#08071b 0%,#121044 48%,#07152c 100%);overflow:hidden}
+#scene{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(3,4,18,.62),rgba(3,4,18,.06) 60%,rgba(3,4,18,.25)),url('city-scene.webp');background-position:center;background-size:cover;opacity:.9;z-index:-3}
+.city-glow{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,rgba(3,5,18,.78),transparent 42%),radial-gradient(ellipse at 80% 80%,rgba(0,155,255,.2),transparent 40%);pointer-events:none}
+#rain{position:absolute;inset:-30%;z-index:5;pointer-events:none;opacity:.45;background-image:repeating-linear-gradient(105deg,transparent 0 18px,rgba(117,204,255,.55) 19px,transparent 20px 44px);background-size:90px 120px;animation:rainfall .42s linear infinite}
+#rain:after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(105deg,transparent 0 32px,rgba(199,145,255,.35) 33px,transparent 34px 76px);background-size:150px 180px;animation:rainfall .7s linear infinite}
+@keyframes rainfall{to{transform:translate3d(-35px,150px,0)}}
+.desktop-icons{position:absolute;top:24px;left:24px;display:grid;grid-template-columns:repeat(2,82px);gap:18px 10px;z-index:2}
+.desk-icon{border:1px solid transparent;background:transparent;border-radius:13px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-shadow:0 2px 8px #000;min-height:76px}
+.desk-icon:hover{background:rgba(47,177,255,.15);border-color:rgba(73,210,255,.45);box-shadow:0 0 18px #1a9bff55}
+.desk-icon .glyph{font-size:29px;filter:drop-shadow(0 0 8px var(--cyan))}
+.widget-stack{position:absolute;right:22px;top:22px;width:220px;display:grid;gap:12px;z-index:2}
+.widget{background:linear-gradient(135deg,rgba(10,13,45,.78),rgba(12,28,68,.62));border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 0 18px #168bff33,inset 0 0 20px #7c42ff18;backdrop-filter:blur(14px)}
+.widget strong{font-size:23px;letter-spacing:1px}.widget small{display:block;color:#b9c9ee;margin-top:4px}.widget .mini{display:flex;justify-content:space-between;margin-top:9px;font-size:12px;color:#c8d7ff}
+.brand{font-weight:800;letter-spacing:4px;color:#fff;text-shadow:0 0 10px var(--cyan),0 0 24px var(--purple)}
+#startMenu{position:absolute;left:22px;bottom:82px;width:min(660px,calc(100vw - 44px));height:min(570px,calc(100vh - 125px));z-index:10;display:none;grid-template-columns:180px 1fr;background:rgba(5,8,31,.88);border:1px solid rgba(70,210,255,.8);border-radius:20px;box-shadow:0 0 28px #1a9cff66,0 0 70px #a34dff44,inset 0 0 28px #713bff22;backdrop-filter:blur(22px);overflow:hidden}
+#startMenu.open{display:grid;animation:menuIn .22s ease-out}
+@keyframes menuIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.menu-side{padding:17px 12px;border-right:1px solid #315c9c88;display:flex;flex-direction:column;gap:7px;background:rgba(22,22,65,.45)}
+.logo{font-size:17px;margin:4px 5px 20px;display:flex;align-items:center;gap:9px}.logo-mark{font-size:28px;color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+.menu-link{border:1px solid transparent;background:transparent;text-align:left;padding:11px;border-radius:10px;color:#dceaff}.menu-link:hover,.menu-link.active{border-color:#5d76ff;background:linear-gradient(90deg,#2d43a8aa,#163d66aa);box-shadow:0 0 14px #367fff55}
+.profile{margin-top:auto;border-top:1px solid #6254d477;padding:13px 5px 2px;font-size:12px;color:#b9c9ee}
+.menu-main{padding:19px;min-width:0;display:flex;flex-direction:column}
+.menu-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+#appSearch{width:100%;border:1px solid #3a9fff;background:#050b25;color:white;padding:12px 15px;border-radius:12px;outline:none;box-shadow:0 0 12px #168bff22}
+#appSearch:focus{border-color:var(--pink);box-shadow:0 0 14px #a34dff66}
+.app-grid{display:grid;grid-template-columns:repeat(4,minmax(70px,1fr));gap:12px;overflow:auto;padding:3px}
+.app-tile{border:1px solid #426bd888;background:linear-gradient(145deg,#152a5dbb,#101333bb);border-radius:13px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px}
+.app-tile:hover{border-color:var(--cyan);box-shadow:0 0 17px #148bff77;transform:translateY(-2px)}
+.app-tile .glyph{font-size:27px;color:var(--cyan);filter:drop-shadow(0 0 8px var(--cyan))}
+#taskbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:58px;max-width:calc(100vw - 28px);display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #55dfffaa;border-radius:18px;background:linear-gradient(110deg,rgba(8,12,44,.84),rgba(24,17,65,.72));box-shadow:0 0 22px #168bff77,0 0 42px #a34dff33,inset 0 0 15px #3cbcff22;backdrop-filter:blur(18px);z-index:20}
+.task-btn{width:43px;height:43px;border:1px solid transparent;background:transparent;border-radius:11px;font-size:22px}
+.task-btn:hover,.task-btn.selected{background:#284a9a88;border-color:#4adfff;box-shadow:0 0 13px #1caaff77}
+.task-sep{height:28px;width:1px;background:#6081c866;margin:0 3px}
+.task-spacer{width:12px}
+#clock{font-size:12px;line-height:1.35;text-align:right;white-space:nowrap;padding:0 5px;color:#dcecff}
+.window{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(650px,calc(100vw - 30px));height:min(440px,calc(100vh - 130px));display:none;z-index:15;background:rgba(5,9,32,.92);border:1px solid #42cfff;border-radius:15px;box-shadow:0 0 30px #168bff66;backdrop-filter:blur(20px);overflow:hidden}
+.window.open{display:flex;flex-direction:column}
+.win-head{height:44px;flex:none;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #3863a8;justify-content:space-between;background:#11163c}
+.win-title{font-size:13px;color:#e6f4ff}.win-controls button{border:0;background:transparent;padding:6px 9px;border-radius:6px}.win-controls button:hover{background:#4b397c}
+.win-body{padding:18px;overflow:auto;flex:1;color:#dceaff}
+.win-body textarea{width:100%;height:100%;min-height:240px;background:#080e2b;color:#eaf5ff;border:1px solid #3c70b6;border-radius:10px;padding:12px;resize:none}
+.calc{max-width:300px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc input{grid-column:span 4;padding:15px;background:#080e2b;color:white;border:1px solid #368dca;border-radius:9px;text-align:right;font-size:22px}.calc button{padding:14px;border:1px solid #3c76bd;background:#101c49;border-radius:9px}
+#toast{position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:30;padding:10px 16px;border:1px solid #48d8ff;background:#09112ddd;border-radius:20px;box-shadow:0 0 20px #168bff66;display:none;font-size:13px}
+@media(max-width:700px){.widget-stack{display:none}.desktop-icons{grid-template-columns:repeat(2,66px);left:8px;top:8px}.desk-icon{font-size:10px}.desktop-icons .glyph{font-size:24px}#startMenu{left:8px;width:calc(100vw - 16px);grid-template-columns:112px 1fr;bottom:78px;height:min(520px,calc(100vh - 100px))}.menu-side{padding:10px 6px}.menu-link{padding:9px 5px;font-size:12px}.menu-main{padding:12px}.app-grid{grid-template-columns:repeat(3,minmax(60px,1fr));gap:7px}.app-tile{min-height:78px;font-size:10px}#taskbar{gap:2px;padding:5px 7px;height:54px}.task-btn{width:36px;height:39px;font-size:19px}.task-spacer{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Startup, welcome, and profile screens */
+#startupFlow{position:absolute;inset:0;z-index:50;pointer-events:auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(68,36,142,.55),rgba(3,5,20,.96) 70%);backdrop-filter:blur(8px)}
+.flow-card{width:min(520px,calc(100vw - 34px));padding:34px;border:1px solid rgba(78,210,255,.72);border-radius:22px;background:linear-gradient(145deg,rgba(9,12,42,.94),rgba(20,12,58,.9));box-shadow:0 0 32px #168bff66,0 0 70px #a34dff33;text-align:center}
+.flow-logo{font-size:13px;letter-spacing:7px;color:#b9d9ff;margin-bottom:14px;text-shadow:0 0 12px var(--cyan)}
+.flow-card h1{font-size:clamp(28px,6vw,42px);letter-spacing:5px;margin:8px 0;color:white;text-shadow:0 0 18px var(--cyan),0 0 32px var(--purple)}
+.flow-card p{color:#b8c9eb;line-height:1.6;font-size:14px}
+.flow-btn{position:relative;z-index:2;pointer-events:auto;border:1px solid #56dfff;background:linear-gradient(100deg,#173b91,#55258c);padding:12px 22px;border-radius:11px;box-shadow:0 0 17px #168bff55;margin:8px 4px}
+.flow-btn:hover{filter:brightness(1.25);box-shadow:0 0 24px #a34dff88}
+.flow-input{width:100%;padding:13px;border:1px solid #4b9de0;background:#050b25;color:white;border-radius:10px;margin:10px 0;outline:none}
+#bootProgress{height:7px;background:#101a43;border-radius:20px;overflow:hidden;margin:24px 0 10px}
+#bootProgress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));box-shadow:0 0 14px var(--cyan);animation:bootload 3.2s ease-in-out forwards}
+@keyframes bootload{to{width:100%}}
+#bootStatus{font-size:11px;letter-spacing:2px;color:#7ce9ff}
+.profile-avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:15px auto;font-size:34px;border:1px solid #56dfff;box-shadow:0 0 22px #168bff88;background:#14245b}
+#profileScreen[hidden],#welcomeScreen[hidden],#loadingScreen[hidden]{display:none!important}
+#desktop.ready #startupFlow{display:none}
+@media(max-width:700px){.flow-card{padding:24px 18px}}
+
+.youtube-panel{display:grid;gap:12px}
+.youtube-row{display:flex;gap:8px;flex-wrap:wrap}
+.youtube-input{flex:1;min-width:180px;padding:11px 12px;background:#080e2b;color:#fff;border:1px solid #3c70b6;border-radius:9px;outline:none}
+.youtube-action{padding:10px 14px;border:1px solid #55dfff;background:linear-gradient(100deg,#173b91,#55258c);border-radius:9px}
+.youtube-player{width:100%;aspect-ratio:16/9;background:#030611;border:1px solid #3c70b6;border-radius:12px;overflow:hidden}
+.youtube-player iframe{width:100%;height:100%;border:0}
+.youtube-help{color:#aebfe2;font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="desktop">
+  <div id="scene"></div>
+  <div class="city-glow"></div>
+  <div id="rain"></div>
+
+  <div id="startupFlow">
+    <section class="flow-card" id="loadingScreen">
+      <div class="flow-logo">WELCOME TO THE FUTURE</div>
+      <h1>SYNTH OS</h1>
+      <p>Initializing the neon city interface...</p>
+      <div id="bootProgress"><span></span></div>
+      <div id="bootStatus">BOOTING CITY NETWORK</div>
+      <button class="flow-btn" id="skipBoot">Skip animation</button>
+    </section>
+
+    <section class="flow-card" id="welcomeScreen" hidden>
+      <div class="flow-logo">CITY NETWORK // ONLINE</div>
+      <h1>WELCOME</h1>
+      <p>Your place in the city is ready. Set up your local profile to enter SYNTH OS.</p>
+      <button class="flow-btn" id="welcomeContinue">Continue</button>
+    </section>
+
+    <section class="flow-card" id="profileScreen" hidden>
+      <div class="flow-logo">IDENTITY CONSOLE</div>
+      <h1>CREATE PROFILE</h1>
+      <div class="profile-avatar" id="profileAvatar">🕶️</div>
+      <input class="flow-input" id="profileName" maxlength="20" placeholder="Enter your display name" autocomplete="off">
+      <div>
+        <button class="flow-btn avatar-choice" data-avatar="🕶️">🕶️</button>
+        <button class="flow-btn avatar-choice" data-avatar="🤖">🤖</button>
+        <button class="flow-btn avatar-choice" data-avatar="👾">👾</button>
+        <button class="flow-btn avatar-choice" data-avatar="🌃">🌃</button>
+      </div>
+      <button class="flow-btn" id="createProfile">Enter SYNTH OS</button>
+      <p style="font-size:11px">Profile stays in this browser on this device.</p>
+    </section>
+  </div>
+
+  <div class="desktop-icons">
+    <button class="desk-icon" data-app="files"><span class="glyph">▣</span>This PC</button>
+    <button class="desk-icon" data-app="browser"><span class="glyph">◎</span>Browser</button>
+    <button class="desk-icon" data-app="games"><span class="glyph">🎮</span>Games</button>
+    <button class="desk-icon" data-app="settings"><span class="glyph">⚙</span>Settings</button>
+    <button class="desk-icon" data-app="notes"><span class="glyph">▤</span>Notes</button>
+    <button class="desk-icon" data-app="gallery"><span class="glyph">▧</span>Gallery</button>
+    <button class="desk-icon" data-app="youtube"><span class="glyph">▶️</span>YouTube</button>
+  </div>
+
+  <div class="widget-stack">
+    <div class="widget"><strong id="widgetTime">--:--</strong><small id="widgetDate">Loading date</small></div>
+    <div class="widget"><strong>🌧 Night Rain</strong><small>CYBER CITY • LIVE DESKTOP</small></div>
+    <div class="widget">
+      <strong>SYSTEM STATUS</strong>
+      <div class="mini"><span>NETWORK</span><b>CONNECTED</b></div>
+      <div class="mini"><span>POWER</span><b>OPTIMAL</b></div>
+      <div class="mini"><span>MODE</span><b>NEON</b></div>
+    </div>
+  </div>
+
+  <div id="startMenu">
+    <aside class="menu-side">
+      <div class="logo"><span class="logo-mark">◉</span><span class="brand">SYNTH OS</span></div>
+      <button class="menu-link active">⌂ &nbsp; Home</button>
+      <button class="menu-link" id="allApps">▦ &nbsp; Apps</button>
+      <button class="menu-link" data-app="games">🎮 &nbsp; Games</button>
+      <button class="menu-link" data-app="settings">⚙ &nbsp; Settings</button>
+      <button class="menu-link" id="powerBtn">⏻ &nbsp; Power</button>
+      <div class="profile">
+        <span id="menuAvatar">🕶️</span> &nbsp;
+        <span id="menuProfileName">SynthUser</span><br>
+        <span style="color:#61f5bb">● Online</span>
+      </div>
+    </aside>
+
+    <section class="menu-main">
+      <div class="menu-top">
+        <input id="appSearch" placeholder="⌕ Search applications..." autocomplete="off">
+      </div>
+      <div class="app-grid" id="appGrid">
+        <button class="app-tile" data-app="files"><span class="glyph">📁</span>File Explorer</button>
+        <button class="app-tile" data-app="notes"><span class="glyph">📝</span>Notes</button>
+        <button class="app-tile" data-app="calculator"><span class="glyph">▦</span>Calculator</button>
+        <button class="app-tile" data-app="gallery"><span class="glyph">▧</span>Gallery</button>
+        <button class="app-tile" data-app="media"><span class="glyph">▶</span>Media Player</button>
+        <button class="app-tile" data-app="pdf"><span class="glyph">▤</span>PDF Viewer</button>
+        <button class="app-tile" data-app="browser"><span class="glyph">◎</span>Browser</button>
+        <button class="app-tile" data-app="youtube"><span class="glyph">▶️</span>YouTube</button>
+        <button class="app-tile" data-app="games"><span class="glyph">🎮</span>Arcade</button>
+        <button class="app-tile" data-app="settings"><span class="glyph">⚙</span>Control Center</button>
+        <button class="app-tile" data-app="widgets"><span class="glyph">▦</span>Widgets</button>
+        <button class="app-tile" data-app="system"><span class="glyph">◈</span>System Info</button>
+        <button class="app-tile" data-app="power"><span class="glyph">⏻</span>Power</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="window" id="appWindow">
+    <div class="win-head">
+      <span class="win-title" id="windowTitle">SYNTH OS App</span>
+      <div class="win-controls">
+        <button id="minimize">—</button>
+        <button id="maximize">□</button>
+        <button id="close">✕</button>
+      </div>
+    </div>
+    <div class="win-body" id="windowBody"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <nav id="taskbar">
+    <button class="task-btn selected" id="startBtn" title="Start">◉</button>
+    <span class="task-sep"></span>
+    <button class="task-btn" data-app="files" title="File Explorer">📁</button>
+    <button class="task-btn" data-app="browser" title="Browser">◎</button>
+    <button class="task-btn" data-app="games" title="Arcade">🎮</button>
+    <button class="task-btn" data-app="notes" title="Notes">📝</button>
+    <button class="task-btn" data-app="settings" title="Settings">⚙</button>
+    <span class="task-spacer"></span>
+    <span class="task-sep"></span>
+    <button class="task-btn" id="rainToggle" title="Toggle rain">🌧</button>
+    <div id="clock">--:--<br>--/--/----</div>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
