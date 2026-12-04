@@ -1,1 +1,93 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b20">
+  <title>NOVA OS</title>
+
+  <!-- NOVA OS stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bootScreen" class="boot-screen">
+    <div class="nova-logo">✦ NOVA</div>
+    <p>Initializing NOVA OS...</p>
+    <div class="boot-line"><span></span></div>
+    <button id="bootContinue">ENTER NOVA OS</button>
+  </div>
+
+  <main id="desktop" class="desktop hidden">
+    <div class="wallpaper"></div>
+    <div class="stars"></div>
+    <div class="rain"></div>
+    <div class="wallpaper-glow"></div>
+
+    <header class="desktop-top">
+      <div class="brand">✦ NOVA OS</div>
+      <div id="desktopDate"></div>
+    </header>
+
+    <section id="desktopIcons" class="desktop-icons">
+      <button class="desktop-icon" data-app="files"><span>📁</span>Files</button>
+      <button class="desktop-icon" data-app="notes"><span>📝</span>Notes</button>
+      <button class="desktop-icon" data-app="calculator"><span>🧮</span>Calculator</button>
+      <button class="desktop-icon" data-app="gallery"><span>🖼️</span>Gallery</button>
+      <button class="desktop-icon" data-app="media"><span>🎬</span>Media Player</button>
+      <button class="desktop-icon" data-app="pdf"><span>📕</span>PDF Viewer</button>
+      <button class="desktop-icon" data-app="youtube"><span>▶️</span>NOVA YouTube</button>
+      <button class="desktop-icon" data-app="arcade"><span>🎮</span>NOVA Arcade</button>
+      <button class="desktop-icon" data-app="widgets"><span>🌌</span>Widgets</button>
+      <button class="desktop-icon" data-app="settings"><span>⚙️</span>Settings</button>
+    </section>
+
+    <section class="desktop-widgets">
+      <div class="widget glass">
+        <div class="widget-label">LOCAL TIME</div>
+        <div id="widgetClock" class="widget-clock">12:00</div>
+        <div id="widgetDate"></div>
+      </div>
+      <div class="widget glass">
+        <div class="widget-label">WEATHER</div>
+        <div class="weather-icon">☁️</div>
+        <div id="weatherText">Set a city in Widgets</div>
+      </div>
+    </section>
+
+    <section id="windowLayer"></section>
+
+    <div id="startMenu" class="start-menu hidden">
+      <div class="start-center">✦</div>
+      <button data-app="files" class="radial-app r1">📁<small>Files</small></button>
+      <button data-app="notes" class="radial-app r2">📝<small>Notes</small></button>
+      <button data-app="calculator" class="radial-app r3">🧮<small>Calculator</small></button>
+      <button data-app="gallery" class="radial-app r4">🖼️<small>Gallery</small></button>
+      <button data-app="youtube" class="radial-app r5">▶️<small>YouTube</small></button>
+      <button data-app="settings" class="radial-app r6">⚙️<small>Settings</small></button>
+      <button data-app="arcade" class="radial-app r7">🎮<small>Arcade</small></button>
+      <button data-app="widgets" class="radial-app r8">🌌<small>Widgets</small></button>
+      <button id="startPower" class="start-power">⏻</button>
+    </div>
+
+    <nav class="taskbar glass">
+      <button id="startButton" class="start-button" title="Start">✦</button>
+      <div id="taskbarApps" class="taskbar-apps"></div>
+      <div class="system-tray">
+        <span title="Network">◉</span>
+        <span title="Sound">♫</span>
+        <span title="Battery">▰</span>
+        <span id="taskbarClock"></span>
+      </div>
+    </nav>
+
+    <div id="notificationArea" class="notification-area"></div>
+  </main>
+
+  <input id="filePicker" type="file" multiple hidden>
+  <input id="folderPicker" type="file" webkitdirectory multiple hidden>
+
+  <!-- NOVA OS JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
